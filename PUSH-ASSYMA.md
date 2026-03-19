@@ -1,30 +1,22 @@
-# Push só com a conta **assymadigital-sketch**
+# Push com a conta **assymadigital-sketch** (sem apagar outras credenciais)
 
-Este projeto já está com o remote apontando para o usuário correto no GitHub.
+Neste repositório está ativo:
 
-## 1. Tirar o login antigo (hiagosilva321) só do GitHub
+- `credential.useHttpPath = true` **só aqui**
 
-**Windows — Gerenciador de Credenciais**
+Assim o Windows/Git guarda **outra credencial** para este caminho no GitHub  
+(`assymadigital-sketch/Lilit---Clinica-de-est-tica`) e **não mexe** na credencial do outro projeto.
 
-1. Win + R → `control /name Microsoft.CredentialManager`
-2. **Credenciais do Windows**
-3. Procure entradas **git** ou **github.com**
-4. **Remover** as que forem do GitHub (vai pedir login de novo no próximo push)
-
-## 2. Enviar o código
-
-No PowerShell, **nesta pasta**:
+## Primeiro push nesta pasta
 
 ```powershell
 cd "c:\Users\alexm\Downloads\Index (1)"
 git push -u origin main
 ```
 
-- Abre o navegador: faça login com **assymadigital-sketch** e autorize.  
-- **Ou** pede senha: use um **Personal Access Token** (não é a senha da conta)  
-  → GitHub → **Settings → Developer settings → Personal access tokens**
+Na primeira vez: login com **assymadigital-sketch** (ou PAT). Fica salvo **só para este repo**.
 
-## 3. Próximos commits neste projeto
+## Depois
 
 ```powershell
 git add -A
@@ -32,4 +24,4 @@ git commit -m "sua mensagem"
 git push
 ```
 
-Só isso — outros repositórios no PC não são alterados por este guia; só você limpando credenciais do GitHub pode fazer todos pedirem login de novo na próxima vez.
+O outro projeto no PC continua usando a credencial dele normalmente.
