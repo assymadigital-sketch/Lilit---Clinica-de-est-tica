@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Lilith Estética — Remodelação Corporal | São Paulo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../lilith-ui.css" />
+  <style>
+    .lilith-sec-home { padding: clamp(2.5rem, 6vw, 3.75rem) var(--l-safe); padding-right: var(--l-safe-r); }
+    .lilith-sec-home h2 { text-align: center; font-size: clamp(1.45rem, 3.5vw, 1.95rem); color: var(--l-p); margin-bottom: 0.45rem; }
+    .lilith-sec-home .sub { text-align: center; color: var(--l-tc); max-width: 36rem; margin: 0 auto 1.75rem; font-size: 0.94rem; line-height: 1.55; }
+    .lilith-sec-home.alt { background: var(--l-bg); }
+    .lilith-lista-preco { max-width: 44rem; margin: 0 auto; list-style: none; }
+    .lilith-lista-preco li {
+      padding: 1rem 1.15rem; background: var(--l-w); margin-bottom: 0.6rem; border-radius: var(--l-r);
+      border-left: 4px solid var(--l-g); box-shadow: var(--l-sh);
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem; align-items: center;
+      transition: transform 0.22s var(--l-ease), box-shadow 0.22s;
+    }
+    .lilith-lista-preco li:hover { transform: translateX(4px); box-shadow: var(--l-sh2); }
+    .lilith-lista-preco li span:last-child { font-weight: 700; color: var(--l-p); }
+    .lilith-facial { max-width: 38rem; margin: 0 auto; background: var(--l-w); padding: 1.6rem; border-radius: var(--l-r); border: 1px solid rgba(201,162,39,.2); box-shadow: var(--l-sh); }
+    .lilith-facial h4 { color: var(--l-p); margin-bottom: 0.35rem; font-size: 1.15rem; }
+    .lilith-facial p { color: var(--l-tc); font-size: 0.9rem; margin-bottom: 0.85rem; text-align: left; }
+    .lilith-tag { display: inline-block; background: rgba(201,162,39,.22); color: var(--l-p2); font-size: 0.72rem; padding: 0.28rem 0.65rem; border-radius: 6px; margin-bottom: 0.45rem; }
+    .lilith-sobre ul { max-width: 26rem; margin: 1rem auto; text-align: left; }
+    .lilith-sobre li { margin: 0.38rem 0; list-style: none; padding-left: 1.2rem; position: relative; color: var(--l-tc); }
+    .lilith-sobre li::before { content: '✓'; position: absolute; left: 0; color: var(--l-g); font-weight: 700; }
+    .lilith-avaliacao {
+      background: linear-gradient(165deg, var(--l-p2), var(--l-p)); color: #fff; text-align: center;
+      padding: clamp(2rem, 5vw, 2.75rem) 1.35rem; border-radius: calc(var(--l-r) + 4px);
+      max-width: 40rem; margin: 2rem auto 0; box-shadow: var(--l-sh2);
+    }
+    .lilith-avaliacao h3 { font-size: 1.35rem; margin-bottom: 0.65rem; color: #fff !important; }
+    .lilith-avaliacao p { color: rgba(255,255,255,.92) !important; margin-bottom: 1.15rem; font-size: 0.95rem; }
+    .lilith-cta-row { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; margin-top: 0.5rem; }
+
+    /* Antes e depois dentro do card (ofertas) */
+    .lilith-card-ba {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.4rem;
+      margin: 0.5rem 0 0.75rem;
+      width: 100%;
+    }
+    .lilith-card-ba-item {
+      position: relative;
+      border-radius: 10px;
+      overflow: hidden;
+      aspect-ratio: 3 / 4;
+      min-height: 100px;
+      max-height: 150px;
+      background: var(--l-pg);
+      border: 1px solid rgba(184, 149, 106, 0.28);
+      box-shadow: 0 2px 10px rgba(45, 24, 32, 0.06);
+    }
+    @media (min-width: 960px) {
+      .lilith-card-ba-item { max-height: 165px; min-height: 110px; }
+    }
+    .lilith-card-ba-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .lilith-card-ba-item:has(img) .lilith-card-ba-ph { display: none; }
+    .lilith-card-ba-tag {
+      position: absolute;
+      top: 5px;
+      left: 5px;
+      z-index: 2;
+      font-size: 0.55rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.45rem;
+      border-radius: 4px;
+      background: var(--l-p2);
+      color: var(--l-g3);
+      line-height: 1;
+    }
+    .lilith-card-ba-item.depois .lilith-card-ba-tag {
+      background: linear-gradient(135deg, #1f6b4a, #15803d);
+      color: #fff;
+    }
+    .lilith-card-ba-ph {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.35rem;
+      font-size: 0.62rem;
+      color: var(--l-tc);
+      line-height: 1.35;
+      background: linear-gradient(160deg, rgba(92, 36, 56, 0.05), rgba(184, 149, 106, 0.06));
+    }
+    .lilith-ofertas-foot {
+      text-align: center;
+      font-size: 0.72rem;
+      color: var(--l-tc);
+      margin-top: 1.25rem;
+      max-width: 40rem;
+      margin-left: auto;
+      margin-right: auto;
+      line-height: 1.45;
+    }
+    /* Seção 1 — headlines maiores (título + cards / links para ofertas) */
+    #ofertas > h2.lilith-fd {
+      font-size: clamp(1.85rem, 5.5vw, 2.65rem);
+      font-weight: 600;
+      line-height: 1.12;
+      margin-bottom: 0.55rem;
+      letter-spacing: -0.02em;
+    }
+    #ofertas .sub {
+      font-size: clamp(0.95rem, 2.4vw, 1.05rem);
+      max-width: 38rem;
+    }
+    #ofertas .lilith-mcard h3 {
+      font-size: clamp(1.22rem, 3.6vw, 1.52rem);
+      font-weight: 600;
+      line-height: 1.2;
+      margin-bottom: 0.55rem;
+      padding-bottom: 0.5rem;
+    }
+  </style>
+</head>
+<body class="lilith-page lilith-page-home">
+  <div class="lilith-wrap">
+    <header class="lilith-hdr">
+      <a href="../index.html"><img src="../logo.png" alt="Lilith Estética" /></a>
+      <a href="https://wa.me/5511999999999" class="lilith-btn lilith-btn-wa" target="_blank" rel="noopener">WhatsApp</a>
+    </header>
+
+    <section class="lilith-home-hero">
+      <h1 class="lilith-fd">Remodelação Corporal e Estética Avançada</h1>
+      <p>Tratamentos desenvolvidos para redução de gordura localizada, melhora do contorno corporal e qualidade da pele.</p>
+      <p class="n">Mais de 5.000 atendimentos realizados na Lilith Estética.</p>
+      <a href="https://wa.me/5511999999999?text=Quero%20agendar%20avalia%C3%A7%C3%A3o" class="lilith-btn lilith-btn-p" target="_blank" rel="noopener">AGENDAR AVALIAÇÃO</a>
+    </section>
+
+    <section class="lilith-sec-home alt" id="ofertas">
+      <h2 class="lilith-fd">Ofertas mais procuradas</h2>
+      <p class="sub">Protocolos com maior procura para quem deseja iniciar um tratamento.</p>
+      <div class="lilith-grid-3">
+        <div class="lilith-mcard">
+          <h3 class="lilith-fd">Criolipólise Essencial</h3>
+          <ul><li>06 Crio</li><li>Lipo sem corte</li><li>Detox</li><li>Massagem modeladora</li></ul>
+          <div class="lilith-card-ba" aria-label="Antes e depois">
+            <div class="lilith-card-ba-item">
+              <span class="lilith-card-ba-tag">Antes</span>
+              <!-- <img src="../assets/antes-essencial-297.jpg" alt="Antes" /> -->
+              <div class="lilith-card-ba-ph">Foto antes</div>
+            </div>
+            <div class="lilith-card-ba-item depois">
+              <span class="lilith-card-ba-tag">Depois</span>
+              <!-- <img src="../assets/depois-essencial-297.jpg" alt="Depois" /> -->
+              <div class="lilith-card-ba-ph">Foto depois</div>
+            </div>
+          </div>
+          <div class="preco">R$ 297</div>
+          <a href="../oferta-criolipolise-297.html" class="lilith-btn lilith-btn-p">VER DETALHES</a>
+          <a href="https://wa.me/5511999999999?text=Quero%20agendar%20Criolip%C3%B3lise%20Essencial%20R%24297" class="lilith-btn lilith-btn-wa" target="_blank" rel="noopener">AGENDAR</a>
+        </div>
+        <div class="lilith-mcard">
+          <h3 class="lilith-fd">Protocolo Transformação</h3>
+          <ul><li>10 Crios</li><li>Enzima Detox</li><li>Lipo sem corte</li><li>Detox</li><li>Cinta modeladora</li></ul>
+          <div class="lilith-card-ba" aria-label="Antes e depois">
+            <div class="lilith-card-ba-item">
+              <span class="lilith-card-ba-tag">Antes</span>
+              <!-- <img src="../assets/antes-transformacao-697.jpg" alt="Antes" /> -->
+              <div class="lilith-card-ba-ph">Foto antes</div>
+            </div>
+            <div class="lilith-card-ba-item depois">
+              <span class="lilith-card-ba-tag">Depois</span>
+              <!-- <img src="../assets/depois-transformacao-697.jpg" alt="Depois" /> -->
+              <div class="lilith-card-ba-ph">Foto depois</div>
+            </div>
+          </div>
+          <div class="preco">R$ 697</div>
+          <a href="../oferta-criolipolise-697.html" class="lilith-btn lilith-btn-p">VER DETALHES</a>
+          <a href="https://wa.me/5511999999999?text=Quero%20agendar%20Protocolo%20Transforma%C3%A7%C3%A3o%20R%24697" class="lilith-btn lilith-btn-wa" target="_blank" rel="noopener">AGENDAR</a>
+        </div>
+        <div class="lilith-mcard">
+          <h3 class="lilith-fd">Bumbum de Verão</h3>
+          <ul><li>5 pump</li><li>5 correntes</li><li>5 modeladoras com ativo</li></ul>
+          <div class="lilith-card-ba" aria-label="Antes e depois">
+            <div class="lilith-card-ba-item">
+              <span class="lilith-card-ba-tag">Antes</span>
+              <!-- <img src="../assets/antes-bumbum-verao.jpg" alt="Antes" /> -->
+              <div class="lilith-card-ba-ph">Foto antes</div>
+            </div>
+            <div class="lilith-card-ba-item depois">
+              <span class="lilith-card-ba-tag">Depois</span>
+              <!-- <img src="../assets/depois-bumbum-verao.jpg" alt="Depois" /> -->
+              <div class="lilith-card-ba-ph">Foto depois</div>
+            </div>
+          </div>
+          <div class="preco">R$ 297</div>
+          <a href="../bumbumverao/" class="lilith-btn lilith-btn-p">VER DETALHES</a>
+          <a href="https://wa.me/5511999999999?text=Quero%20agendar%20Bumbum%20de%20Ver%C3%A3o" class="lilith-btn lilith-btn-wa" target="_blank" rel="noopener">AGENDAR</a>
+        </div>
+      </div>
+      <p class="lilith-ofertas-foot">Substitua “Foto antes/depois” pelas imagens reais de cada protocolo (autorização da paciente · resultados individuais).</p>
+    </section>
+
+    <section class="lilith-sec-home">
+      <h2 class="lilith-fd">Tratamentos para necessidades específicas</h2>
+      <p class="sub">Protocolos desenvolvidos para atuar em diferentes queixas estéticas.</p>
+      <div class="lilith-grid-2">
+        <div class="lilith-mcard">
+          <h3 class="lilith-fd">Papada</h3>
+          <ul><li>1 Crio Papada</li><li>3 Crioterapia</li><li>3 Enzimas específicas</li></ul>
+          <div class="preco">R$ 497</div>
+          <a href="https://wa.me/5511999999999?text=Quero%20agendar%20Papada%20R%24497" class="lilith-btn lilith-btn-wa" target="_blank" rel="noopener">AGENDAR TRATAMENTO</a>
+        </div>
+        <div class="lilith-mcard">
+          <h3 class="lilith-fd">Zero Celulite</h3>
+          <ul><li>5 pump</li><li>5 correntes</li><li>5 endermo com ativo</li></ul>
+          <div class="preco">R$ 297</div>
+          <a href="https://wa.me/5511999999999?text=Quero%20agendar%20Zero%20Celulite" class="lilith-btn lilith-btn-wa" target="_blank" rel="noopener">AGENDAR TRATAMENTO</a>
+        </div>
+        <div class="lilith-mcard">
+          <h3 class="lilith-fd">Zero Flacidez</h3>
+          <ul><li>5 crioterapia</li><li>5 correntes</li></ul>
+          <div class="preco">R$ 297</div>
+          <a href="https://wa.me/5511999999999?text=Quero%20agendar%20Zero%20Flacidez" class="lilith-btn lilith-btn-wa" target="_blank" rel="noopener">AGENDAR TRATAMENTO</a>
+        </div>
+        <div class="lilith-mcard">
+          <h3 class="lilith-fd">Zero Estria</h3>
+          <ul><li>Striort</li><li>Microagulhamento</li><li>Skinbooster</li></ul>
+          <div class="preco">R$ 497</div>
+          <a href="https://wa.me/5511999999999?text=Quero%20agendar%20Zero%20Estria" class="lilith-btn lilith-btn-wa" target="_blank" rel="noopener">AGENDAR TRATAMENTO</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lilith-sec-home alt">
+      <h2 class="lilith-fd">Procedimentos avançados</h2>
+      <p class="sub">Tratamentos para quem busca abordagens mais completas.</p>
+      <ul class="lilith-lista-preco">
+        <li><span>Descolamento com enzima para celulite</span><span>R$ 897</span></li>
+        <li><span>Descolamento + Bioestimulador</span><span>R$ 1.497</span></li>
+        <li><span>Bioestimulador facial ou corporal</span><span>R$ 997</span></li>
+      </ul>
+      <p style="text-align:center;margin-top:1.5rem">
+        <a href="https://wa.me/5511999999999?text=Quero%20avalia%C3%A7%C3%A3o%20procedimentos%20avan%C3%A7ados" class="lilith-btn lilith-btn-p" target="_blank" rel="noopener">SOLICITAR AVALIAÇÃO</a>
+      </p>
+    </section>
+
+    <section class="lilith-sec-home">
+      <h2 class="lilith-fd">Procedimentos faciais</h2>
+      <p class="sub">Tratamentos voltados para harmonização e estética facial.</p>
+      <div class="lilith-facial">
+        <h4 class="lilith-fd">Botox</h4>
+        <p>Procedimento utilizado para suavização de linhas de expressão.</p>
+        <h4 class="lilith-fd">Preenchimento labial</h4>
+        <span class="lilith-tag">Evento especial · vagas limitadas</span>
+        <p>1ml de ácido hialurônico.</p>
+        <div class="preco" style="font-size:1.35rem;font-weight:700;color:var(--l-p);margin-bottom:1rem">R$ 497</div>
+        <div class="lilith-cta-row">
+          <a href="../preenchimentolabial/" class="lilith-btn lilith-btn-p">VER EVENTO</a>
+          <a href="https://wa.me/5511999999999?text=Reservar%20Preenchimento%20Labial%20Day" class="lilith-btn lilith-btn-wa" target="_blank" rel="noopener">RESERVAR VAGA</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="lilith-sec-home alt lilith-sobre">
+      <h2 class="lilith-fd">Sobre a Lilith</h2>
+      <p class="sub" style="margin-bottom:0.75rem">A Lilith Estética atua com protocolos estruturados que combinam diferentes tecnologias para necessidades estéticas específicas.</p>
+      <ul>
+        <li>redução de gordura localizada</li>
+        <li>melhora do contorno corporal</li>
+        <li>tratamento de celulite</li>
+        <li>melhora da flacidez</li>
+        <li>definição do glúteo</li>
+        <li>procedimentos faciais</li>
+      </ul>
+      <p class="sub" style="margin-top:1rem">Cada paciente passa por avaliação profissional para indicação do tratamento adequado.</p>
+      <div class="lilith-avaliacao">
+        <h3 class="lilith-fd">Avaliação</h3>
+        <p>Cada paciente possui objetivos diferentes. Nossa equipe analisa a região e indica o protocolo mais adequado.</p>
+        <a href="https://wa.me/5511999999999?text=Quero%20agendar%20avalia%C3%A7%C3%A3o" class="lilith-btn lilith-btn-p" target="_blank" rel="noopener">AGENDAR PELO WHATSAPP</a>
+      </div>
+    </section>
+
+    <p class="lilith-foot"><a href="../index.html">← Versão anterior</a><a href="../index.html">Site principal</a></p>
+  </div>
+</body>
+</html>
